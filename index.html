@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h1 class="logo-text">NEO<span>Lab</span></h1>
+            </div>
+        </div>
+        <div class="header-center">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search here..." id="searchInput">
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-icon">
+                <i class="fas fa-plus-circle"></i>
+            </div>
+            <div class="header-icon notification">
+                <i class="fas fa-bell"></i>
+                <span class="badge">2</span>
+            </div>
+            <div class="header-icon">
+                <i class="fas fa-cog"></i>
+            </div>
+            <div class="admin-profile">
+                <i class="fas fa-check-circle verified"></i>
+                <span>admin</span>
+                <i class="fas fa-smile-wink"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav">
+            <!-- Dashboard -->
+            <div class="nav-item active">
+                <a href="dashboard.html">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+            </div>
+
+            <!-- Plans -->
+            <div class="nav-item">
+                <a href="plans.html">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Plans</span>
+                </a>
+            </div>
+
+            <!-- Manage Pins -->
+            <div class="nav-item has-submenu">
+                <a href="#" class="nav-toggle">
+                    <i class="fas fa-thumbtack"></i>
+                    <span>Manage Pins</span>
+                    <i class="fas fa-chevron-down arrow"></i>
+                </a>
+                <ul class="submenu">
+                    <li><a href="all-pins.html"><i class="far fa-circle"></i> All Pins</a></li>
+                    <li><a href="user-pins.html"><i class="far fa-circle"></i> User Pins</a></li>
+                    <li><a href="admin-pins.html"><i class="far fa-circle"></i> Admin Pins</a></li>
+                    <li><a href="used-pins.html"><i class="far fa-circle"></i> Used Pins</a></li>
+                    <li><a href="unused-pins.html"><i class="far fa-circle"></i> Unused Pins</a></li>
+                </ul>
+            </div>
+
+            <!-- User Ranking -->
+            <div class="nav-item">
+                <a href="user-ranking.html">
+                    <i class="fas fa-medal"></i>
+                    <span>User Ranking</span>
+                </a>
+            </div>
+
+            <!-- Manage Users -->
+            <div class="nav-item has-submenu">
+                <a href="#" class="nav-toggle">
+                    <i class="fas fa-users-cog"></i>
+                    <span>Manage Users</span>
+                    <span class="menu-badge orange">1</span>
+                    <i class="fas fa-chevron-down arrow"></i>
+                </a>
+                <ul class="submenu">
+                    <li><a href="active-users.html"><i class="far fa-circle"></i> Active Users</a></li>
+                    <li><a href="banned-users.html"><i class="far fa-circle"></i> Banned Users</a></li>
+                    <li><a href="email-unverified.html"><i class="far fa-circle"></i> Email Unverified <span class="badge-sm">23</span></a></li>
+                    <li><a href="mobile-unverified.html"><i class="far fa-circle"></i> Mobile Unverified <span class="badge-sm">1</span></a></li>
+                    <li><a href="kyc-unverified.html"><i class="far fa-circle"></i> KYC Unverified <span class="badge-sm">878</span></a></li>
+                    <li><a href="kyc-pending.html"><i class="far fa-circle"></i> KYC Pending <span class="badge-sm">117</span></a></li>
+                    <li><a href="paid-users.html"><i class="far fa-circle"></i> Paid Users</a></li>
+                    <li><a href="all-users.html"><i class="far fa-circle"></i> All Users</a></li>
+                    <li><a href="send-notification.html"><i class="far fa-circle"></i> Send Notification</a></li>
+                </ul>
+            </div>
+
+            <!-- Deposits -->
+            <div class="nav-item has-submenu">
+                <a href="#" class="nav-toggle">
+                    <i class="fas fa-file-invoice"></i>
+                    <span>Deposits</span>
+                    <span class="menu-badge orange">1</span>
+                    <i class="fas fa-chevron-down arrow"></i>
+                </a>
+                <ul class="submenu">
+                    <li><a href="pending-deposits.html"><i class="far fa-circle"></i> Pending Deposits <span class="badge-sm">301</span></a></li>
+                    <li><a href="approved-deposits.html"><i class="far fa-circle"></i> Approved Deposits</a></li>
+                    <li><a href="successful-deposits.html"><i class="far fa-circle"></i> Successful Deposits</a></li>
+                    <li><a href="rejected-deposits.html"><i class="far fa-circle"></i> Rejected Deposits</a></li>
+                    <li><a href="initiated-deposits.html"><i class="far fa-circle"></i> Initiated Deposits</a></li>
+                    <li><a href="all-deposits.html"><i class="far fa-circle"></i> All Deposits</a></li>
+                </ul>
+            </div>
+
+            <!-- Withdrawals -->
+            <div class="nav-item has-submenu">
+                <a href="#" class="nav-toggle">
+                    <i class="fas fa-university"></i>
+                    <span>Withdrawals</span>
+                    <span class="menu-badge orange">1</span>
+                    <i class="fas fa-chevron-down arrow"></i>
+                </a>
+                <ul class="submenu">
+                    <li><a href="pending-withdrawals.html"><i class="far fa-circle"></i> Pending Withdrawals <span class="badge-sm">25</span></a></li>
+                    <li><a href="approved-withdrawals.html"><i class="far fa-circle"></i> Approved Withdrawals</a></li>
+                    <li><a href="rejected-withdrawals.html"><i class="far fa-circle"></i> Rejected Withdrawals</a></li>
+                    <li><a href="all-withdrawals.html"><i class="far fa-circle"></i> All Withdrawals</a></li>
+                </ul>
+            </div>
+
+            <!-- Support Ticket -->
+            <div class="nav-item has-submenu">
+                <a href="#" class="nav-toggle">
+                    <i class="fas fa-ticket-alt"></i>
+                    <span>Support Ticket</span>
+                    <span class="menu-badge orange">1</span>
+                    <i class="fas fa-chevron-down arrow"></i>
+                </a>
+                <ul class="submenu">
+                    <li><a href="pending-ticket.html"><i class="far fa-circle"></i> Pending Ticket <span class="badge-sm">65</span></a></li>
+                    <li><a href="closed-ticket.html"><i class="far fa-circle"></i> Closed Ticket</a></li>
+                    <li><a href="answered-ticket.html"><i class="far fa-circle"></i> Answered Ticket</a></li>
+                    <li><a href="all-ticket.html"><i class="far fa-circle"></i> All Ticket</a></li>
+                </ul>
+            </div>
+
+            <!-- Report -->
+            <div class="nav-item has-submenu">
+                <a href="#" class="nav-toggle">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Report</span>
+                    <i class="fas fa-chevron-down arrow"></i>
+                </a>
+                <ul class="submenu">
+                    <li><a href="transaction-history.html"><i class="far fa-circle"></i> Transaction History</a></li>
+                    <li><a href="invest-log.html"><i class="far fa-circle"></i> Invest Log</a></li>
+                    <li><a href="bv-log.html"><i class="far fa-circle"></i> BV Log</a></li>
+                </ul>
+            </div>
+
+            <!-- Subscribers -->
+            <div class="nav-item">
+                <a href="subscribers.html">
+                    <i class="fas fa-thumbs-up"></i>
+                    <span>Subscribers</span>
+                </a>
+            </div>
+
+            <!-- System Setting -->
+            <div class="nav-item">
+                <a href="system-setting.html">
+                    <i class="fas fa-cog"></i>
+                    <span>System Setting</span>
+                </a>
+            </div>
+
+            <!-- Extra -->
+            <div class="nav-item has-submenu">
+                <a href="#" class="nav-toggle">
+                    <i class="fas fa-th"></i>
+                    <span>Extra</span>
+                    <i class="fas fa-chevron-down arrow"></i>
+                </a>
+                <ul class="submenu">
+                    <li><a href="application.html"><i class="far fa-circle"></i> Application</a></li>
+                    <li><a href="server.html"><i class="far fa-circle"></i> Server</a></li>
+                    <li><a href="cache.html"><i class="far fa-circle"></i> Cache</a></li>
+                    <li><a href="update.html"><i class="far fa-circle"></i> Update</a></li>
+                </ul>
+            </div>
+
+            <!-- Report & Request -->
+            <div class="nav-item">
+                <a href="report-request.html">
+                    <i class="fas fa-bug"></i>
+                    <span>Report & Request</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="dashboard-header">
+            <h2>Dashboard</h2>
+            <button class="cron-btn">
+                <i class="fas fa-sync-alt"></i> Cron Setup
+            </button>
+        </div>
+
+        <!-- Stats Cards Row 1 -->
+        <div class="stats-grid">
+            <div class="stat-card purple">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Total Users</div>
+                    <div class="stat-value">1270</div>
+                </div>
+                <i class="fas fa-chevron-right stat-arrow"></i>
+            </div>
+
+            <div class="stat-card green">
+                <div class="stat-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Active Users</div>
+                    <div class="stat-value">1246</div>
+                </div>
+                <i class="fas fa-chevron-right stat-arrow"></i>
+            </div>
+
+            <div class="stat-card pink">
+                <div class="stat-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Email Unverified Users</div>
+                    <div class="stat-value">23</div>
+                </div>
+                <i class="fas fa-chevron-right stat-arrow"></i>
+            </div>
+
+            <div class="stat-card orange">
+                <div class="stat-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Mobile Unverified Users</div>
+                    <div class="stat-value">1</div>
+                </div>
+                <i class="fas fa-chevron-right stat-arrow"></i>
+            </div>
+        </div>
+
+        <!-- Deposits and Withdrawals Section -->
+        <div class="two-column-grid">
+            <!-- Deposits -->
+            <div class="info-panel">
+                <h3>Deposits</h3>
+                <div class="info-cards">
+                    <div class="info-card light-green">
+                        <div class="info-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-value">$227,651.95</div>
+                            <div class="info-label">Total Deposited</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+
+                    <div class="info-card light-orange">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-value">301</div>
+                            <div class="info-label">Pending Deposits</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+
+                    <div class="info-card light-red">
+                        <div class="info-icon">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-value">0</div>
+                            <div class="info-label">Rejected Deposits</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+
+                    <div class="info-card light-purple">
+                        <div class="info-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-value">$1,800.53</div>
+                            <div class="info-label">Deposited Charge</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Withdrawals -->
+            <div class="info-panel">
+                <h3>Withdrawals</h3>
+                <div class="info-cards">
+                    <div class="info-card light-green">
+                        <div class="info-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-value">$60,077.95</div>
+                            <div class="info-label">Total Withdrawn</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+
+                    <div class="info-card light-orange">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-value">25</div>
+                            <div class="info-label">Pending Withdrawals</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+
+                    <div class="info-card light-red">
+                        <div class="info-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-value">1</div>
+                            <div class="info-label">Rejected Withdrawals</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+
+                    <div class="info-card light-purple">
+                        <div class="info-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-value">$3.00</div>
+                            <div class="info-label">Withdrawal Charge</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Investment Cards -->
+        <div class="investment-grid">
+            <div class="invest-card blue-gradient">
+                <div class="invest-content">
+                    <div class="invest-label">Total Invest</div>
+                    <div class="invest-value">$134,700.00</div>
+                </div>
+                <div class="invest-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+
+            <div class="invest-card green-gradient">
+                <div class="invest-content">
+                    <div class="invest-label">Last 7 Days Invest</div>
+                    <div class="invest-value">$0.00</div>
+                </div>
+                <div class="invest-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+
+            <div class="invest-card purple-gradient">
+                <div class="invest-content">
+                    <div class="invest-label">Total Referral Commission</div>
+                    <div class="invest-value">$11,995.00</div>
+                </div>
+                <div class="invest-icon">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+            </div>
+
+            <div class="invest-card pink-gradient">
+                <div class="invest-content">
+                    <div class="invest-label">Total Binary Commission</div>
+                    <div class="invest-value">$2,002.62</div>
+                </div>
+                <div class="invest-icon">
+                    <i class="fas fa-code-branch"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Login By Browser (Last 30 days)</h3>
+                <div class="chart-placeholder">
+                    <canvas id="browserChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Login By OS (Last 30 days)</h3>
+                <div class="chart-placeholder">
+                    <canvas id="osChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Login By Country (Last 30 days)</h3>
+                <div class="chart-placeholder">
+                    <canvas id="countryChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- BV Stats -->
+        <div class="bv-stats-grid">
+            <div class="bv-card">
+                <div class="bv-icon light-green">
+                    <i class="fas fa-scissors"></i>
+                </div>
+                <div class="bv-content">
+                    <div class="bv-label">Users Total BV Cut</div>
+                    <div class="bv-value">0</div>
+                </div>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+
+            <div class="bv-card">
+                <div class="bv-icon light-yellow">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div class="bv-content">
+                    <div class="bv-label">Users Total BV</div>
+                    <div class="bv-value">202560</div>
+                </div>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+
+            <div class="bv-card">
+                <div class="bv-icon light-red">
+                    <i class="fas fa-arrow-left"></i>
+                </div>
+                <div class="bv-content">
+                    <div class="bv-label">Users Left BV</div>
+                    <div class="bv-value">173420</div>
+                </div>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+
+            <div class="bv-card">
+                <div class="bv-icon light-blue">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="bv-content">
+                    <div class="bv-label">Users Right BV</div>
+                    <div class="bv-value">29140</div>
+                </div>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+
+        <!-- Reports Section -->
+        <div class="reports-grid">
+            <div class="report-card">
+                <div class="report-header">
+                    <h3>Deposit & Withdraw Report</h3>
+                    <div class="date-selector">
+                        <i class="fas fa-calendar"></i>
+                        <span>October 8, 2025 - October 22, 2025</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="chart-area">
+                    <canvas id="depositWithdrawChart"></canvas>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="report-header">
+                    <h3>Transactions Report</h3>
+                    <div class="date-selector">
+                        <i class="fas fa-calendar"></i>
+                        <span>October 8, 2025 - October 22, 2025</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="chart-area">
+                    <canvas id="transactionsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
